@@ -2,7 +2,7 @@
 <!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
 <!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
 <!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html lang="en" data-theme="light"> <!--<![endif]-->
 
 <head>
 
@@ -17,7 +17,7 @@
 	<meta name="theme-color" content="#1E1E1E">
 
 	<link rel="stylesheet" type="text/css" href="css/main.css">
-	<link href='http://fonts.googleapis.com/css?family=Karla' rel='stylesheet' type='text/css'>
+	<link href='https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&display=swap' rel='stylesheet'>
 	<link rel="icon" type="image/png" href="images/favicon.png">
 	<script defer src="https://use.fontawesome.com/releases/v6.5.1/js/all.js"></script>
 
@@ -30,23 +30,47 @@
 		gtag('js', new Date());
 	  
 		gtag('config', 'G-Z6KDDW6KGK');
-	  </script>
+	</script>
+	<script>
+		function toggleTheme() {
+			const html = document.documentElement;
+			const currentTheme = html.getAttribute('data-theme');
+			const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+			html.setAttribute('data-theme', newTheme);
+			localStorage.setItem('theme', newTheme);
+		}
+
+		// Check for saved theme preference
+		document.addEventListener('DOMContentLoaded', () => {
+			const savedTheme = localStorage.getItem('theme') || 'light';
+			document.documentElement.setAttribute('data-theme', savedTheme);
+		});
+	</script>
 </head>
 
 <body>
-	<div id="top"></div>
+	<div id="top">
+		<button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+			<i class="fas fa-sun"></i>
+			<i class="fas fa-moon"></i>
+		</button>
+	</div>
 	<div id="container">
 		<div id="content">
 			<div class="avatar"></div>
-			<h2>Hi, I'm <a href="index.html">Hussein Aladeen</a>.</h2>
+			<h2>Hi, I'm <a href="index.html">Hussein Aladeen</a></h2>
 			<hr>
-			<p>A <b>Software Engineer</b> with a passion for crafting exceptional mobile experiences. Over the past 10 years, I have been professionally building Android and cross-platform mobile apps. <br /> Currently <a href="http://monzo.com" class="monzo" target="_blank">@monzo</a>, previously <a href="http://fueled.com" class="fueled" target="_blank">@fueled</a>. <br /><br />Let's chat <a href="mailto:hi@husseinala.com">hi@husseinala.com</a></p>
+			<p>A <b>Software Engineer</b> with a passion for crafting exceptional mobile experiences. Over the past 10 years, I have been professionally building Android and cross-platform mobile apps.</p>
+			<p>Currently <a href="http://monzo.com" class="monzo" target="_blank">@monzo</a>, previously <a href="http://fueled.com" class="fueled" target="_blank">@fueled</a>.</p>
+			<p>Let's chat <a href="mailto:hi@husseinala.com">hi@husseinala.com</a></p>
 			<hr>
-			<a href="http://github.com/husseinala" target="_blank"><i class="fab fa-github fa-2x"></i></a>
-			<a href="http://twitter.com/hussein_ala" target="_blank"><i class="fab fa-x-twitter fa-2x"></i></a>
-			<a rel="me" href="https://androiddev.social/@hussein" target="_blank"><i class="fab fa-mastodon fa-2x"></i></a>
-			<a href="https://www.linkedin.com/in/husseinala" target="_blank"><i class="fab fa-linkedin fa-2x"></i></a>
-			<a href="https://medium.com/@hussein_ala" target="_blank"><i class="fab fa-medium fa-2x"></i></a>
+			<div class="social-links">
+				<a href="http://github.com/husseinala" target="_blank" aria-label="GitHub"><i class="fab fa-github fa-2x"></i></a>
+				<a href="http://twitter.com/hussein_ala" target="_blank" aria-label="Twitter"><i class="fab fa-x-twitter fa-2x"></i></a>
+				<a rel="me" href="https://androiddev.social/@hussein" target="_blank" aria-label="Mastodon"><i class="fab fa-mastodon fa-2x"></i></a>
+				<a href="https://www.linkedin.com/in/husseinala" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+				<a href="https://medium.com/@hussein_ala" target="_blank" aria-label="Medium"><i class="fab fa-medium fa-2x"></i></a>
+			</div>
 		</div>
 	</div>
 
