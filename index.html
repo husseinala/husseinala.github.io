@@ -65,6 +65,24 @@
 		function gtag(){dataLayer.push(arguments);}
 		gtag('js', new Date());
 		gtag('config', 'G-Z6KDDW6KGK');
+
+		// contact_click (key event): email, GitHub, LinkedIn.
+		// link_click (not a key event): every other tracked link.
+		document.addEventListener('click', function (e) {
+			var link = e.target.closest && e.target.closest('a[data-contact], a[data-link]');
+			if (!link) return;
+			if (link.hasAttribute('data-contact')) {
+				gtag('event', 'contact_click', {
+					method: link.getAttribute('data-contact'),
+					link_url: link.href
+				});
+			} else {
+				gtag('event', 'link_click', {
+					link_name: link.getAttribute('data-link'),
+					link_url: link.href
+				});
+			}
+		});
 	</script>
 	<script>
 		function updateThemeToggle() {
@@ -100,15 +118,15 @@
 			<h1>Hi, I'm <a href="/">Hussein Aladeen</a></h1>
 			<hr>
 			<p>A <b>Software Engineer</b> with a passion for crafting exceptional mobile experiences. Over the past 10 years, I have been professionally building Android and cross-platform mobile apps.</p>
-			<p>Currently <a href="https://monzo.com" class="monzo" target="_blank" rel="noopener">@monzo</a>, previously <a href="https://fueled.com" class="fueled" target="_blank" rel="noopener">@fueled</a>.</p>
-			<p>Let's chat <a href="mailto:hi@husseinala.com">hi@husseinala.com</a></p>
+			<p>Currently <a href="https://monzo.com" data-link="monzo" class="monzo" target="_blank" rel="noopener">@monzo</a>, previously <a href="https://fueled.com" data-link="fueled" class="fueled" target="_blank" rel="noopener">@fueled</a>.</p>
+			<p>Let's chat <a href="mailto:hi@husseinala.com" data-contact="email">hi@husseinala.com</a></p>
 			<hr>
 			<nav class="social-links" aria-label="Social profiles">
-				<a href="https://github.com/husseinala" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github fa-2x" aria-hidden="true"></i></a>
-				<a href="https://x.com/hussein_ala" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i class="fab fa-x-twitter fa-2x" aria-hidden="true"></i></a>
-				<a href="https://androiddev.social/@hussein" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon"><i class="fab fa-mastodon fa-2x" aria-hidden="true"></i></a>
-				<a href="https://www.linkedin.com/in/husseinala" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin fa-2x" aria-hidden="true"></i></a>
-				<a href="https://medium.com/@hussein_ala" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><i class="fab fa-medium fa-2x" aria-hidden="true"></i></a>
+				<a href="https://github.com/husseinala" data-contact="github" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github fa-2x" aria-hidden="true"></i></a>
+				<a href="https://x.com/hussein_ala" data-link="x" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i class="fab fa-x-twitter fa-2x" aria-hidden="true"></i></a>
+				<a href="https://androiddev.social/@hussein" data-link="mastodon" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon"><i class="fab fa-mastodon fa-2x" aria-hidden="true"></i></a>
+				<a href="https://www.linkedin.com/in/husseinala" data-contact="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin fa-2x" aria-hidden="true"></i></a>
+				<a href="https://medium.com/@hussein_ala" data-link="medium" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><i class="fab fa-medium fa-2x" aria-hidden="true"></i></a>
 			</nav>
 		</div>
 	</main>
