@@ -1,78 +1,117 @@
 <!DOCTYPE html>
-<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
-<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
-<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><!--><html lang="en" data-theme="light"> <!--<![endif]-->
+<html lang="en" data-theme="light">
 
 <head>
 
 	<meta charset="utf-8">
-	<title>Hussein Aladeen</title>
-	<meta name="description" content="Hussein Aladeen personal site.">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- Apply the saved or system theme before first paint to avoid a light flash in dark mode -->
+	<script>
+		(function () {
+			var theme;
+			try { theme = localStorage.getItem('theme'); } catch (e) {}
+			if (theme !== 'light' && theme !== 'dark') {
+				theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			}
+			document.documentElement.setAttribute('data-theme', theme);
+		})();
+	</script>
+
+	<title>Hussein Aladeen — Android Engineer</title>
+	<meta name="description" content="Android and mobile engineer at Monzo, with 10 years of experience building Android and cross-platform mobile apps.">
 	<meta name="author" content="Hussein Aladeen">
-	<meta name="keywords" content="Android, FLutter, Java, Kotlin, KMP, Jetpack Compose, Kotlin Flow, Kotlin Coroutines, Dagger, Hilt, RxJava,
-	Retrofit, Room, TDD, Espresso, Roboelectric, Gradle, Git, R8, Fastlane, Dart, Android Engineer, Android Developer">
+	<link rel="canonical" href="https://husseinala.com/">
+	<meta name="theme-color" content="#1a1a1a">
 
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-	<meta name="theme-color" content="#1E1E1E">
+	<meta property="og:type" content="profile">
+	<meta property="og:url" content="https://husseinala.com/">
+	<meta property="og:title" content="Hussein Aladeen — Android Engineer">
+	<meta property="og:description" content="Android and mobile engineer at Monzo, with 10 years of experience building Android and cross-platform mobile apps.">
+	<meta property="og:image" content="https://husseinala.com/images/me.jpeg">
+	<meta property="og:image:alt" content="Photo of Hussein Aladeen">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:site" content="@hussein_ala">
 
-	<link rel="stylesheet" type="text/css" href="css/main.css">
-	<link href='https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&display=swap' rel='stylesheet'>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Person",
+		"name": "Hussein Aladeen",
+		"url": "https://husseinala.com/",
+		"image": "https://husseinala.com/images/me.jpeg",
+		"jobTitle": "Software Engineer",
+		"worksFor": { "@type": "Organization", "name": "Monzo", "url": "https://monzo.com" },
+		"sameAs": [
+			"https://github.com/husseinala",
+			"https://x.com/hussein_ala",
+			"https://androiddev.social/@hussein",
+			"https://www.linkedin.com/in/husseinala",
+			"https://medium.com/@hussein_ala"
+		]
+	}
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&display=swap">
+	<link rel="stylesheet" href="css/main.css">
 	<link rel="icon" type="image/png" href="images/favicon.png">
 	<script defer src="https://use.fontawesome.com/releases/v6.5.1/js/all.js"></script>
 
-
-	<script type="text/javascript" src="js/jquery-1.11.1.min.js"></script>
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6KDDW6KGK"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
 		function gtag(){dataLayer.push(arguments);}
 		gtag('js', new Date());
-	  
 		gtag('config', 'G-Z6KDDW6KGK');
 	</script>
 	<script>
-		function toggleTheme() {
-			const html = document.documentElement;
-			const currentTheme = html.getAttribute('data-theme');
-			const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-			html.setAttribute('data-theme', newTheme);
-			localStorage.setItem('theme', newTheme);
+		function updateThemeToggle() {
+			var button = document.getElementById('theme-toggle');
+			if (!button) return;
+			var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+			button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+			button.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 		}
 
-		// Check for saved theme preference
-		document.addEventListener('DOMContentLoaded', () => {
-			const savedTheme = localStorage.getItem('theme') || 'light';
-			document.documentElement.setAttribute('data-theme', savedTheme);
-		});
+		function toggleTheme() {
+			var html = document.documentElement;
+			var newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+			html.setAttribute('data-theme', newTheme);
+			try { localStorage.setItem('theme', newTheme); } catch (e) {}
+			updateThemeToggle();
+		}
+
+		document.addEventListener('DOMContentLoaded', updateThemeToggle);
 	</script>
 </head>
 
 <body>
-	<div id="top">
-		<button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
-			<i class="fas fa-sun"></i>
-			<i class="fas fa-moon"></i>
+	<header id="top">
+		<button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to dark mode">
+			<i class="fas fa-sun" aria-hidden="true"></i>
+			<i class="fas fa-moon" aria-hidden="true"></i>
 		</button>
-	</div>
-	<div id="container">
+	</header>
+	<main id="container">
 		<div id="content">
-			<div class="avatar"></div>
-			<h2>Hi, I'm <a href="index.html">Hussein Aladeen</a></h2>
+			<img class="avatar" src="images/me.jpeg" alt="Photo of Hussein Aladeen" width="180" height="180">
+			<h1>Hi, I'm <a href="/">Hussein Aladeen</a></h1>
 			<hr>
 			<p>A <b>Software Engineer</b> with a passion for crafting exceptional mobile experiences. Over the past 10 years, I have been professionally building Android and cross-platform mobile apps.</p>
-			<p>Currently <a href="http://monzo.com" class="monzo" target="_blank">@monzo</a>, previously <a href="http://fueled.com" class="fueled" target="_blank">@fueled</a>.</p>
+			<p>Currently <a href="https://monzo.com" class="monzo" target="_blank" rel="noopener">@monzo</a>, previously <a href="https://fueled.com" class="fueled" target="_blank" rel="noopener">@fueled</a>.</p>
 			<p>Let's chat <a href="mailto:hi@husseinala.com">hi@husseinala.com</a></p>
 			<hr>
-			<div class="social-links">
-				<a href="http://github.com/husseinala" target="_blank" aria-label="GitHub"><i class="fab fa-github fa-2x"></i></a>
-				<a href="http://twitter.com/hussein_ala" target="_blank" aria-label="Twitter"><i class="fab fa-x-twitter fa-2x"></i></a>
-				<a rel="me" href="https://androiddev.social/@hussein" target="_blank" aria-label="Mastodon"><i class="fab fa-mastodon fa-2x"></i></a>
-				<a href="https://www.linkedin.com/in/husseinala" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
-				<a href="https://medium.com/@hussein_ala" target="_blank" aria-label="Medium"><i class="fab fa-medium fa-2x"></i></a>
-			</div>
+			<nav class="social-links" aria-label="Social profiles">
+				<a href="https://github.com/husseinala" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github fa-2x" aria-hidden="true"></i></a>
+				<a href="https://x.com/hussein_ala" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i class="fab fa-x-twitter fa-2x" aria-hidden="true"></i></a>
+				<a href="https://androiddev.social/@hussein" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon"><i class="fab fa-mastodon fa-2x" aria-hidden="true"></i></a>
+				<a href="https://www.linkedin.com/in/husseinala" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin fa-2x" aria-hidden="true"></i></a>
+				<a href="https://medium.com/@hussein_ala" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><i class="fab fa-medium fa-2x" aria-hidden="true"></i></a>
+			</nav>
 		</div>
-	</div>
+	</main>
 
 </body>
 
